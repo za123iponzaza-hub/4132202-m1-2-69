@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Member</title>
+<style>
+	body { font-family: system-ui, sans-serif; max-width: 360px; margin: 40px auto; }
+	label { display: block; margin-top: 12px; }
+	input, button { width: 100%; padding: 8px; box-sizing: border-box; }
+	button { margin-top: 16px; }
+</style>
+</head>
+<body>
+<h1>Add Member</h1>
+<form id="form">
+	<label>ID <input name="id" required maxlength="45"></label>
+	<label>Name <input name="name" maxlength="255"></label>
+	<label>Age <input name="age" type="number" min="0"></label>
+	<label>Password <input name="password" type="password" required></label>
+	<button>Save</button>
+</form>
+<p id="msg" role="status"></p>
+<script>
+document.getElementById('form').addEventListener('submit', async (e) => {
+	e.preventDefault();
+	const msg = document.getElementById('msg');
+	try {
+		const res = await fetch('../backend/member.php', { method: 'POST', body: new FormData(e.target) });
+		const data = await res.json();
+		msg.textContent = data.message || data.error;
+		if (res.ok) e.target.reset();
+	} catch {
+		msg.textContent = 'Server error';
+	}
+});
+</script>
+</body>
+</html>
